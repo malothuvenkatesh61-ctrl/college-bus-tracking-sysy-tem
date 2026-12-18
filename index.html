@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Bus Tracking System</title>
+<style>
+:root{--navy:#10243a;--blue:#2463eb;--mint:#dff8ee;--ink:#172b4d;--muted:#64748b;--bg:#f3f6fb;--line:#e5eaf2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px max(22px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:750;font-size:20px}.sub{color:#c5d4e7;font-size:13px;margin-top:4px}.pill{background:#174b42;color:#b9f5dc;border:1px solid #28715f;padding:7px 12px;border-radius:30px;font-size:12px}
+main{max-width:1120px;margin:28px auto;padding:0 20px}.welcome{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:22px}h1{font-size:28px;margin:0 0 6px}.muted{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #203a5b08}.stat-label{color:var(--muted);font-size:13px}.stat-num{font-size:27px;font-weight:750;margin-top:8px}
+.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.section-title{font-size:17px;font-weight:700;margin:0 0 14px}.bus{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.bus:first-of-type{border-top:0}.bus-name{font-weight:700}.route{font-size:13px;color:var(--muted);margin-top:4px}.eta{text-align:right;font-weight:700}.eta small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.status{display:inline-block;background:var(--mint);color:#08764e;padding:4px 9px;border-radius:20px;font-size:11px;margin-top:7px}
+.map{height:260px;border-radius:12px;background:#e8f0f8;position:relative;overflow:hidden;background-image:linear-gradient(30deg,transparent 48%,#c7d7e8 49%,#c7d7e8 51%,transparent 52%),linear-gradient(120deg,transparent 48%,#c7d7e8 49%,#c7d7e8 51%,transparent 52%);background-size:90px 90px}
+.road{position:absolute;height:9px;background:#fff;border:1px solid #d5e0eb;border-radius:8px;transform:rotate(-23deg);width:125%;left:-12%;top:48%}.road.r2{transform:rotate(33deg);top:25%;left:-8%}
+.pin{position:absolute;background:var(--blue);color:white;border:3px solid white;border-radius:50% 50% 50% 0;width:27px;height:27px;transform:rotate(-45deg);box-shadow:0 2px 8px #183b6c55}.pin span{display:block;transform:rotate(45deg);font-size:10px;text-align:center;line-height:21px}.p1{left:20%;top:60%}.p2{left:67%;top:28%;background:#10a477}.legend{display:flex;gap:16px;margin-top:12px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:5px}.dot.green{background:#10a477}
+select{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}.notice{margin-top:16px;background:#fff8e8;border:1px solid #f2dfb3;color:#76551b;border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}.layout{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">🚌 College Bus Tracking</div><div class="sub">Student transport information dashboard</div></div><div class="pill">DEMO MODE · SAMPLE DATA</div></header>
+<main>
+<div class="welcome"><div><h1>Bus dashboard</h1><div class="muted">Check sample bus status and estimated arrival times.</div></div><div class="muted" id="clock"></div></div>
+<div class="stats">
+<div class="card"><div class="stat-label">Buses listed</div><div class="stat-num">03</div></div>
+<div class="card"><div class="stat-label">Currently running (sample)</div><div class="stat-num">02</div></div>
+<div class="card"><div class="stat-label">Routes covered</div><div class="stat-num">03</div></div>
+</div>
+<div class="layout">
+<section class="card"><h2 class="section-title">Available buses</h2>
+<div class="bus"><div><div class="bus-name">Bus 101</div><div class="route">Route: Main Gate → City Center</div><span class="status">On route</span></div><div class="eta">8 min<small>Estimated arrival</small></div></div>
+<div class="bus"><div><div class="bus-name">Bus 102</div><div class="route">Route: Railway Station → College</div><span class="status">On route</span></div><div class="eta">14 min<small>Estimated arrival</small></div></div>
+<div class="bus"><div><div class="bus-name">Bus 103</div><div class="route">Route: South Colony → College</div><span class="status" style="background:#eef2f7;color:#526176">At stop</span></div><div class="eta">—<small>Waiting</small></div></div>
+</section>
+<section class="card"><h2 class="section-title">Sample route view</h2><div class="map"><div class="road"></div><div class="road r2"></div><div class="pin p1"><span>1</span></div><div class="pin p2"><span>2</span></div></div><div class="legend"><span><i class="dot"></i>Bus 101</span><span><i class="dot green"></i>Bus 102</span></div></section>
+</div>
+<div class="notice"><strong>Important:</strong> This is a demonstration app using sample bus information and illustrative map markers. It does not show actual bus positions or live GPS tracking. Real-time tracking requires GPS devices or a driver app, a backend server, and a live location feed.</div>
+</main>
+<footer>College Bus Tracking System · Project demonstration</footer>
+<script>
+function updateClock(){document.getElementById('clock').textContent='Last page refresh: '+new Date().toLocaleString()}updateClock();
+</script>
+</body></html>
